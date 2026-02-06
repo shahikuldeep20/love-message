@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message for You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #ece5dd;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  .chat {
+    max-width: 420px;
+    margin: auto;
+    padding: 15px;
+  }
+
+  .bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.4;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .left {
+    background: #fff;
+    align-self: flex-start;
+  }
+
+  .right {
+    background: #dcf8c6;
+    margin-left: auto;
+  }
+
+  .buttons {
+    margin-top: 15px;
+    position: relative;
+    height: 80px;
+  }
+
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #25d366;
+    color: white;
+  }
+
+  #no {
+    background: #aaa;
+    position: absolute;
+    left: 90px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .center {
+    text-align: center;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="chat" id="chat"></div>
+
+<script>
+  const chat = document.getElementById("chat");
+
+  function addMessage(text, side, delay) {
+    setTimeout(() => {
+      const div = document.createElement("div");
+      div.className = `bubble ${side}`;
+      div.innerText = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }, delay);
+  }
+
+  // Chat sequence
+  addMessage("Hii Baby meri nanhia 😊", "left", 500);
+  addMessage("I am so, so sorry, baby. I’ll never make this kind of mistake again, baby (I am so so sorry baby ab aisi galti kbhi nhi krunga baby)… ", "left", 1500);
+  addMessage("Now please give me the answer to one question.(Chaliye ab mujhe ek question ka answer dijiye) 🙈", "left", 2500);
+  addMessage("Do you love me? ❤️", "left", 3500);
+
+  // Show buttons
+  setTimeout(() => {
+    const btnBox = document.createElement("div");
+    btnBox.className = "buttons center";
+    btnBox.innerHTML = `
+      <button id="yes">Yes 😍</button>
+      <button id="no">No 😒</button>
+    `;
+    chat.appendChild(btnBox);
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    // Move NO button (mobile + desktop)
+    const moveNo = () => {
+      const x = Math.random() * 700;
+      const y = Math.random() * 300;
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    };
+
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      btnBox.remove();
+      addMessage("Mujhe pta hai cutie 🥹❤️", "right", 200);
+      addMessage("Chaliye ab gussa choriye next time college jaiyega to meri tarf se ek treat 💕", "right", 900);
+      addMessage("Dekho kaise khus ho rhi hai meri motki😘", "right", 1600);
+    });
+
+  }, 4500);
+</script>
+
+</body>
+</html>
